@@ -99,17 +99,3 @@ export const STACK_CATEGORIES: StackCategory[] = [
     items: ["Rust", "Tauri", "Go"],
   },
 ];
-
-export const STACK_MARQUEE: string[] = (() => {
-  const seen = new Set<string>();
-  const out: string[] = [];
-  for (const cat of STACK_CATEGORIES) {
-    for (const item of cat.items) {
-      if (!seen.has(item)) {
-        seen.add(item);
-        out.push(item);
-      }
-    }
-  }
-  return out;
-})();
