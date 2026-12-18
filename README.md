@@ -1,43 +1,34 @@
-# Astro Starter Kit: Minimal
+# jdsc.site
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+Personal portfolio of Juan David Silva, a software developer. Built with [Astro](https://astro.build) 6, [Tailwind CSS](https://tailwindcss.com) 4, and TypeScript, and deployed as a static site on Cloudflare Pages at [jdsc.site](https://jdsc.site).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Sections
 
-## 🚀 Project Structure
+- Hero and contact links
+- Stack, grouped into six categories
+- Experience
+- Things I've Built: projects synced from public GitHub repositories at build time, plus curated entries for private and client work
+- CV downloads in English and Spanish
+- Light and dark themes
 
-Inside of your Astro project, you'll see the following folders and files:
+## Commands
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Requires Node 22.12 or newer and pnpm.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Command        | Action                                   |
+| -------------- | ---------------------------------------- |
+| `pnpm install` | Install dependencies                     |
+| `pnpm dev`     | Start the dev server at `localhost:4321` |
+| `pnpm build`   | Build the static site to `dist/`         |
+| `pnpm preview` | Preview the production build locally     |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## How projects are sourced
 
-Any static assets, like images, can be placed in the `public/` directory.
+`src/data/projects.ts` fetches the public repositories of the GitHub account at build time, filters out forks and archived repos, and merges curated entries from `src/data/curated-projects.ts`. If the GitHub API is unreachable, the build falls back to standalone curated entries only. An optional `GITHUB_TOKEN` or `GH_TOKEN` environment variable raises the API rate limit; no environment variables are required.
 
-## 🧞 Commands
+A scheduled GitHub Actions workflow triggers a Cloudflare Pages deploy hook daily, so new repositories appear without code changes.
 
-All commands are run from the root of the project, from a terminal:
+## Docs
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `CONTEXT.md`: domain glossary
+- `docs/adr/`: architecture decisions
