@@ -44,7 +44,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     stack: ["React", "Redux", "RTK", "Material UI", "Vite"],
   },
   {
-    period: "2023 - Present",
+    period: "2023 - 2026",
     role: "Frontend Developer",
     title: "Guarda",
     description:
@@ -58,7 +58,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     ],
   },
   {
-    period: "2023 - Present",
+    period: "2023 - 2026",
     role: "Frontend Developer",
     title: "Aulapp CEAS",
     description:
@@ -76,7 +76,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     ],
   },
   {
-    period: "2023 - Present",
+    period: "2023 - 2026",
     role: "Frontend Developer",
     title: "Aulapp CIAS",
     description:
