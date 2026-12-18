@@ -1,17 +1,14 @@
-// Curated technology list for the Stack section.
-// One source of truth consumed by the marquee AND the indexed category rows.
-// Order inside each category matches the spec (issue #8) verbatim.
-
 export type StackCategoryId =
   | "frontend"
   | "backend-data"
   | "testing-ci"
   | "tools"
-  | "methods";
+  | "methods"
+  | "systems-desktop";
 
 export interface StackCategory {
   id: StackCategoryId;
-  index: string; // "01" .. "05" for the indexed row label
+  index: string;
   label: string;
   items: string[];
 }
@@ -76,6 +73,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
       "Docker",
       "Linux",
       "pnpm",
+      "Bun",
     ],
   },
   {
@@ -94,9 +92,14 @@ export const STACK_CATEGORIES: StackCategory[] = [
       "Flutter/Dart",
     ],
   },
+  {
+    id: "systems-desktop",
+    index: "06",
+    label: "Systems & Desktop",
+    items: ["Rust", "Tauri", "Go"],
+  },
 ];
 
-// Flat deduplicated list (preserving first-seen order) for the marquee strip.
 export const STACK_MARQUEE: string[] = (() => {
   const seen = new Set<string>();
   const out: string[] = [];
